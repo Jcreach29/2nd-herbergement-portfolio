@@ -1,0 +1,8 @@
+name: portfolio-janis-creach
+services:
+  portfolio:
+    build: .
+    container_name: portfolio-janis-creach
+    ports:
+      - "8085:80"
+    restart: unless-stopped

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Definitions of the terms mentioned in Janis Creach's portfolio: BTS SIO, SISR, DHCP, VLAN, RADIUS, SIEM, Corosync…">
+  <title>Glossary — Janis Creach</title>
+
+  <!-- Icône de l'onglet -->
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400;700&display=swap">
+
+  <!-- Styles du site (?v= : à changer après chaque modification du CSS ou du JS, voir CLAUDE.md) -->
+  <link rel="stylesheet" href="../css/style.css?v=20261019">
+
+  <!-- Scripts -->
+  <script src="../js/theme.js?v=20261019" defer></script>
+  <script src="../js/menu.js?v=20261019" defer></script>
+  <script src="../js/recherche.js?v=20261019" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Skip to content</a>
+
+  <!-- ===================== Barre de navigation ===================== -->
+  <header class="entete">
+    <div class="entete__barre">
+      <a class="entete__logo" href="index.html">
+        <img src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>Janis Creach</span>
+      </a>
+
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="navigation-principale">
+        <span class="bouton-menu__barres" aria-hidden="true"></span>
+        <span class="visuellement-cache">Menu</span>
+      </button>
+
+      <nav class="navigation" id="navigation-principale" aria-label="Main navigation">
+        <ul class="navigation__liste">
+          <li><a class="navigation__lien" href="cv.html">My CV</a></li>
+          <li><a class="navigation__lien" href="certification.html">Certifications</a></li>
+          <li><a class="navigation__lien" href="documentation.html">Documentation</a></li>
+          <li><a class="navigation__lien" href="formation-experience.html">Education/Experience</a></li>
+          <li><a class="navigation__lien" href="projets.html">Projects</a></li>
+          <li><a class="navigation__lien" href="definition.html" aria-current="page">Glossary</a></li>
+        </ul>
+      </nav>
+
+      <button class="bouton-theme" type="button" aria-label="Change theme">
+        <svg class="bouton-theme__lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="bouton-theme__soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="8" height="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      </button>
+      <a class="bouton-langue" href="../definition.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+    </div>
+  </header>
+
+  <main id="contenu" class="page">
+    <!-- ===================== En-tête de page ===================== -->
+    <section class="section en-tete-page">
+      <p class="etiquette-mono">// Glossary</p>
+      <h1>Glossary</h1>
+      <p class="texte-intro">The concepts, protocols and tools mentioned in this portfolio, explained simply.</p>
+      <div class="recherche" role="search">
+        <label class="visuellement-cache" for="recherche-definitions">Search for a definition</label>
+        <span class="recherche__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.5-4.5"/></svg>
+        </span>
+        <input class="recherche__champ" id="recherche-definitions" type="search" placeholder="Search (DHCP, VLAN…)" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="recherche__resultat" id="recherche-resultat" aria-live="polite"></p>
+      <nav class="sommaire" aria-label="Definition categories">
+        <a class="sommaire__lien" href="#formation">Education</a>
+        <a class="sommaire__lien" href="#reseau">Networking</a>
+        <a class="sommaire__lien" href="#securite">Security</a>
+        <a class="sommaire__lien" href="#systemes">Systems and virtualisation</a>
+        <a class="sommaire__lien" href="#os">OS</a>
+        <a class="sommaire__lien" href="#supervision">Monitoring and support</a>
+        <a class="sommaire__lien" href="#organismes">Organisations</a>
+      </nav>
+    </section>
+
+    <!-- ===================== Formation ===================== -->
+    <section class="section" id="formation">
+      <h2 class="titre-section">Education</h2>
+      <dl class="glossaire">
+        <div class="glossaire__entree" id="bts-sio">
+          <dt class="glossaire__terme">BTS SIO <span class="glossaire__nom-complet">Brevet de technicien supérieur Services informatiques aux organisations (Higher Technician's Certificate in IT Services for Organisations)</span></dt>
+          <dd class="glossaire__definition">French state diploma at bac+2 level (two years after the baccalaureate), prepared over two years, that trains technicians able to manage an organisation's information system. It has two options: SISR and SLAM.</dd>
+        </div>
+        <div class="glossaire__entree" id="sisr">
+          <dt class="glossaire__terme">SISR option <span class="glossaire__nom-complet">Solutions d'infrastructure, systèmes et réseaux (Infrastructure, Systems and Network Solutions)</span></dt>
+          <dd class="glossaire__definition">Option of the BTS SIO focused on installing, administering and securing networks, servers and workstations.</dd>
+        </div>
+        <div class="glossaire__entree" id="slam">
+          <dt class="glossaire__terme">SLAM option <span class="glossaire__nom-complet">Solutions logicielles et applications métiers (Software Solutions and Business Applications)</span></dt>
+          <dd class="glossaire__definition">The other option of the BTS SIO, focused on designing and developing applications.</dd>
+        </div>
+        <div class="glossaire__entree" id="bac-pro-sn-risc">
+          <dt class="glossaire__terme">Bac Pro SN RISC option <span class="glossaire__nom-complet">Systèmes numériques, option Réseaux informatiques et systèmes communicants (Digital Systems, Computer Networks and Communicating Systems option)</span></dt>
+          <dd class="glossaire__definition">Three-year vocational baccalaureate (French vocational high-school diploma) that trains students in installing and maintaining computer networks and equipment. It was replaced by the Bac Pro CIEL (cybersecurity, IT and networks, electronics) for students who entered seconde (the first year of upper secondary school) from 2023 onwards.</dd>
+        </div>
+        <div class="glossaire__entree" id="mooc">
+          <dt class="glossaire__terme">MOOC <span class="glossaire__nom-complet">Massive Open Online Course</span></dt>
+          <dd class="glossaire__definition">Online course open to everyone, often free, such as the ANSSI's SecNumacadémie or the CNIL's Atelier RGPD.</dd>
+        </div>
+        <div class="glossaire__entree" id="ctf">
+          <dt class="glossaire__terme">CTF <span class="glossaire__nom-complet">Capture The Flag</span></dt>
+          <dd class="glossaire__definition">Cybersecurity exercise or competition in which you have to find and exploit vulnerabilities to retrieve hidden “flags”.</dd>
+        </div>
+        <div class="glossaire__entree" id="portfolio">
+          <dt class="glossaire__terme">Portfolio <span class="glossaire__nom-complet">Skills portfolio</span></dt>
+          <dd class="glossaire__definition">A collection of achievements, skills and documents that presents a person's background and know-how (sometimes spelt “portefolio” in French). This site is Janis Creach's portfolio: CV, projects, certifications and documentation.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================== Réseau ===================== -->
+    <section class="section" id="reseau">
+      <h2 class="titre-section">Networking</h2>
+      <dl class="glossaire">
+        <div class="glossaire__entree" id="adresse-ip">
+          <dt class="glossaire__terme">IP address <span class="glossaire__nom-complet">Internet Protocol</span></dt>
+          <dd class="glossaire__definition">Numerical identifier of a machine on a network, for example 192.168.10.12 in IPv4. Combined with a subnet mask, it also indicates which network the machine belongs to.</dd>
+        </div>
+        <div class="glossaire__entree" id="passerelle">
+          <dt class="glossaire__terme">Default gateway</dt>
+          <dd class="glossaire__definition">Address of the router to which a machine sends all traffic destined for another network, for example the Internet.</dd>
+        </div>
+        <div class="glossaire__entree" id="dhcp">
+          <dt class="glossaire__terme">DHCP <span class="glossaire__nom-complet">Dynamic Host Configuration Protocol</span></dt>
+          <dd class="glossaire__definition">Protocol that automatically assigns machines their network configuration: IP address, subnet mask, gateway and DNS servers. The exchange takes place in four steps: Discover, Offer, Request, Acknowledge (DORA).</dd>
+        </div>
+        <div class="glossaire__entree" id="dns">
+          <dt class="glossaire__terme">DNS <span class="glossaire__nom-complet">Domain Name System</span></dt>
+          <dd class="glossaire__definition">Service that translates domain names (such as github.com) into IP addresses, a bit like a phone book.</dd>
+        </div>
+        <div class="glossaire__entree" id="vlan">
+          <dt class="glossaire__terme">VLAN <span class="glossaire__nom-complet">Virtual Local Area Network</span></dt>
+          <dd class="glossaire__definition">Virtual local area network: it divides a single switch into several isolated networks (administration, users, guests…) without changing the cabling.</dd>
+        </div>
+        <div class="glossaire__entree" id="trunk">
+          <dt class="glossaire__terme">Trunk <span class="glossaire__nom-complet">IEEE 802.1Q standard</span></dt>
+          <dd class="glossaire__definition">Link between two devices that carries several VLANs at once. Each frame carries a tag that indicates which VLAN it belongs to.</dd>
+        </div>
+        <div class="glossaire__entree" id="routage-inter-vlan">
+          <dt class="glossaire__terme">Inter-VLAN routing</dt>
+          <dd class="glossaire__definition">Mechanism that allows VLANs, isolated by default, to communicate with each other through a router or a layer 3 switch, with filtering rules where needed.</dd>
+        </div>
+        <div class="glossaire__entree" id="stp">
+          <dt class="glossaire__terme">STP <span class="glossaire__nom-complet">Spanning Tree Protocol</span></dt>
+          <dd class="glossaire__definition">Protocol that prevents loops in a network of switches: it blocks redundant links and reactivates them if a link fails.</dd>
+        </div>
+        <div class="glossaire__entree" id="wi-fi">
+          <dt class="glossaire__terme">Wi-Fi <span class="glossaire__nom-complet">IEEE 802.11 standards</span></dt>
+          <dd class="glossaire__definition">Wireless local area network technology that connects devices to an access point using radio waves.</dd>
+        </div>
+        <div class="glossaire__entree" id="radius">
+          <dt class="glossaire__terme">RADIUS <span class="glossaire__nom-complet">Remote Authentication Dial-In User Service</span></dt>
+          <dd class="glossaire__definition">Protocol that centralises users' authentication and authorisations, and the traceability of their connections. It is often used to secure a corporate Wi-Fi network with personal credentials (802.1X).</dd>
+        </div>
+        <div class="glossaire__entree" id="trame">
+          <dt class="glossaire__terme">Frame</dt>
+          <dd class="glossaire__definition">Unit of data exchanged on a local network (for example Ethernet). It contains, among other things, the MAC addresses of the sender and the recipient.</dd>
+        </div>
+        <div class="glossaire__entree" id="wireshark">
+          <dt class="glossaire__terme">Wireshark</dt>
+          <dd class="glossaire__definition">Open-source network analysis software that captures and decodes frames and packets, very useful for understanding or troubleshooting an exchange.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================== Sécurité ===================== -->
+    <section class="section" id="securite">
+      <h2 class="titre-section">Security</h2>
+      <dl class="glossaire">
+        <div class="glossaire__entree" id="nac">
+          <dt class="glossaire__terme">NAC <span class="glossaire__nom-complet">Network Access Control</span></dt>
+          <dd class="glossaire__definition">Network access control: a set of mechanisms that decide who, or which device, is allowed to connect to the network and under what conditions.</dd>
+        </div>
+        <div class="glossaire__entree" id="portail-captif">
+          <dt class="glossaire__terme">Captive portal</dt>
+          <dd class="glossaire__definition">Web page displayed before any Internet access is granted, asking the user to identify themselves, as on public Wi-Fi networks.</dd>
+        </div>
+        <div class="glossaire__entree" id="alcasar">
+          <dt class="glossaire__terme">Alcasar <span class="glossaire__nom-complet">Application libre pour le contrôle d'accès sécurisé et authentifié au réseau (Free application for secure, authenticated network access control)</span></dt>
+          <dd class="glossaire__definition">French open-source network access controller: captive portal, user authentication, connection traceability and filtering.</dd>
+        </div>
+        <div class="glossaire__entree" id="pare-feu">
+          <dt class="glossaire__terme">Firewall <span class="glossaire__nom-complet">Pare-feu in French</span></dt>
+          <dd class="glossaire__definition">Device or software that filters network traffic according to rules (addresses, ports, protocols) to block anything that is not allowed.</dd>
+        </div>
+        <div class="glossaire__entree" id="vpn">
+          <dt class="glossaire__terme">VPN <span class="glossaire__nom-complet">Virtual Private Network</span></dt>
+          <dd class="glossaire__definition">Virtual private network: an encrypted tunnel that connects a remote user or site to the company network across the Internet.</dd>
+        </div>
+        <div class="glossaire__entree" id="ssh">
+          <dt class="glossaire__terme">SSH <span class="glossaire__nom-complet">Secure Shell</span></dt>
+          <dd class="glossaire__definition">Protocol that makes it possible to administer a machine remotely from the command line, over an encrypted connection (port 22 by default).</dd>
+        </div>
+        <div class="glossaire__entree" id="tls-https">
+          <dt class="glossaire__terme">SSL/TLS and HTTPS <span class="glossaire__nom-complet">Transport Layer Security</span></dt>
+          <dd class="glossaire__definition">TLS, which succeeded SSL, encrypts and authenticates exchanges over a network. HTTPS is the web protocol (HTTP) protected by TLS: the browser indicates this in the address bar, often with a padlock.</dd>
+        </div>
+        <div class="glossaire__entree" id="certificat">
+          <dt class="glossaire__terme">Certificate</dt>
+          <dd class="glossaire__definition">Electronic file, signed by a certificate authority, that links a public key to an identity (a website, a server). It makes it possible to check that you are communicating with the right server.</dd>
+        </div>
+        <div class="glossaire__entree" id="ids-ips">
+          <dt class="glossaire__terme">IDS / IPS <span class="glossaire__nom-complet">Intrusion Detection / Prevention System</span></dt>
+          <dd class="glossaire__definition">An IDS detects suspicious behaviour on the network or on a machine and raises an alert. An IPS can also block it automatically.</dd>
+        </div>
+        <div class="glossaire__entree" id="siem">
+          <dt class="glossaire__terme">SIEM <span class="glossaire__nom-complet">Security Information and Event Management</span></dt>
+          <dd class="glossaire__definition">Tool that centralises the logs of many devices, correlates them and generates security alerts.</dd>
+        </div>
+        <div class="glossaire__entree" id="xdr">
+          <dt class="glossaire__terme">XDR <span class="glossaire__nom-complet">Extended Detection and Response</span></dt>
+          <dd class="glossaire__definition">Approach that detects threats and helps respond to them by cross-referencing data from several sources: workstations, servers, network, cloud.</dd>
+        </div>
+        <div class="glossaire__entree" id="soc">
+          <dt class="glossaire__terme">SOC <span class="glossaire__nom-complet">Security Operations Centre</span></dt>
+          <dd class="glossaire__definition">Security operations centre: a team and tools responsible for continuously monitoring an information system and handling security incidents.</dd>
+        </div>
+        <div class="glossaire__entree" id="wazuh">
+          <dt class="glossaire__terme">Wazuh</dt>
+          <dd class="glossaire__definition">Open-source security platform (SIEM and XDR): agents installed on machines report events, which are analysed to detect intrusions and anomalies.</dd>
+        </div>
+        <div class="glossaire__entree" id="pentest">
+          <dt class="glossaire__terme">Pentest <span class="glossaire__nom-complet">Penetration test</span></dt>
+          <dd class="glossaire__definition">Simulated, authorised attack on a system to find its weaknesses before they are exploited by real attackers.</dd>
+        </div>
+        <div class="glossaire__entree" id="kali-linux">
+          <dt class="glossaire__terme">Kali Linux</dt>
+          <dd class="glossaire__definition">Linux distribution specialising in security testing, supplied with hundreds of audit and penetration testing tools.</dd>
+        </div>
+        <div class="glossaire__entree" id="metasploit">
+          <dt class="glossaire__terme">Metasploit</dt>
+          <dd class="glossaire__definition">Penetration testing framework that makes it possible to check whether known vulnerabilities can be exploited on a system.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================== Systèmes et virtualisation ===================== -->
+    <section class="section" id="systemes">
+      <h2 class="titre-section">Systems and virtualisation</h2>
+      <dl class="glossaire">
+        <div class="glossaire__entree" id="virtualisation">
+          <dt class="glossaire__terme">Virtualisation</dt>
+          <dd class="glossaire__definition">Technique that runs several virtual machines, each with its own operating system, on a single physical server.</dd>
+        </div>
+        <div class="glossaire__entree" id="hyperviseur">
+          <dt class="glossaire__terme">Hypervisor</dt>
+          <dd class="glossaire__definition">Software that creates and runs virtual machines. A type 1 hypervisor is installed directly on the server (Proxmox VE, VMware ESXi); a type 2 hypervisor runs inside an existing operating system (VirtualBox, VMware Workstation).</dd>
+        </div>
+        <div class="glossaire__entree" id="proxmox">
+          <dt class="glossaire__terme">Proxmox VE <span class="glossaire__nom-complet">Proxmox Virtual Environment</span></dt>
+          <dd class="glossaire__definition">Open-source virtualisation platform based on Debian. It manages virtual machines (KVM) and containers (LXC) from a web interface, and can run as a cluster.</dd>
+        </div>
+        <div class="glossaire__entree" id="esxi">
+          <dt class="glossaire__terme">VMware ESXi</dt>
+          <dd class="glossaire__definition">Type 1 hypervisor from VMware, widely used in companies to virtualise servers. Since version 9.0 (June 2025), VMware has called it “ESX”; earlier versions, such as 8.0, are called “ESXi”.</dd>
+        </div>
+        <div class="glossaire__entree" id="raid">
+          <dt class="glossaire__terme">RAID <span class="glossaire__nom-complet">Redundant Array of Independent Disks</span></dt>
+          <dd class="glossaire__definition">Grouping of several disks to gain performance or fault tolerance. In RAID 1, for example, the data is copied identically onto two disks.</dd>
+        </div>
+        <div class="glossaire__entree" id="haute-disponibilite">
+          <dt class="glossaire__terme">High availability</dt>
+          <dd class="glossaire__definition">Set of techniques (redundancy, automatic failover) that allow a service to remain accessible even if a server or a piece of equipment fails.</dd>
+        </div>
+        <div class="glossaire__entree" id="cluster">
+          <dt class="glossaire__terme">Cluster</dt>
+          <dd class="glossaire__definition">Group of servers that work together and monitor each other, to share the load or take over in the event of a failure.</dd>
+        </div>
+        <div class="glossaire__entree" id="quorum">
+          <dt class="glossaire__terme">Quorum</dt>
+          <dd class="glossaire__definition">Minimum number of cluster members that must be present for it to keep working, generally more than half. If a network failure splits the cluster in two, only the majority group keeps the services; the other stops, which prevents two servers from modifying the same data at the same time (“split&#8209;brain”). This is why an odd number of servers (3, 5…) is useful.</dd>
+        </div>
+        <div class="glossaire__entree" id="corosync">
+          <dt class="glossaire__terme">Corosync</dt>
+          <dd class="glossaire__definition">Open-source software that handles communication between the servers of a cluster: it knows at all times which ones are active and checks the quorum, that is, whether enough servers are present to make decisions.</dd>
+        </div>
+        <div class="glossaire__entree" id="pacemaker">
+          <dt class="glossaire__terme">Pacemaker</dt>
+          <dd class="glossaire__definition">Open-source cluster resource manager: it starts and monitors services, and automatically switches them over to another server in the event of a failure. It relies on Corosync.</dd>
+        </div>
+        <div class="glossaire__entree" id="repartition-de-charge">
+          <dt class="glossaire__terme">Load balancing <span class="glossaire__nom-complet">Répartition de charge in French</span></dt>
+          <dd class="glossaire__definition">Distribution of requests between several servers, so that none is overloaded and the service continues if one of them fails.</dd>
+        </div>
+        <div class="glossaire__entree" id="apache">
+          <dt class="glossaire__terme">Apache <span class="glossaire__nom-complet">Apache HTTP Server</span></dt>
+          <dd class="glossaire__definition">Open-source web server, one of the most widely used, that sends website pages to browsers.</dd>
+        </div>
+        <div class="glossaire__entree" id="mysql">
+          <dt class="glossaire__terme">MySQL</dt>
+          <dd class="glossaire__definition">Relational database management system, used by many web applications.</dd>
+        </div>
+        <div class="glossaire__entree" id="scripts">
+          <dt class="glossaire__terme">Scripts <span class="glossaire__nom-complet">PowerShell, Bash, Batch</span></dt>
+          <dd class="glossaire__definition">Small programs that automate administration tasks: PowerShell and Batch on Windows, Bash on Linux.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================== OS (systèmes d'exploitation) ===================== -->
+    <section class="section" id="os">
+      <h2 class="titre-section">OS (operating systems)</h2>
+      <dl class="glossaire">
+        <div class="glossaire__entree" id="systeme-exploitation">
+          <dt class="glossaire__terme">Operating system <span class="glossaire__nom-complet">OS</span></dt>
+          <dd class="glossaire__definition">Core software that manages the hardware of a computer or a network device (processor, memory, storage, interfaces) and allows other programs to run. Examples: Windows, Linux, Cisco IOS.</dd>
+        </div>
+        <div class="glossaire__entree" id="linux">
+          <dt class="glossaire__terme">Linux</dt>
+          <dd class="glossaire__definition">Family of open-source operating systems based on the Linux kernel, created by Linus Torvalds in 1991. It comes in the form of distributions (Debian, Ubuntu, Red Hat, Kali Linux…) and is very widespread on servers, where it is often administered from the command line with Bash.</dd>
+        </div>
+        <div class="glossaire__entree" id="windows">
+          <dt class="glossaire__terme">Windows <span class="glossaire__nom-complet">Microsoft Windows</span></dt>
+          <dd class="glossaire__definition">Microsoft's operating system, the most widespread on workstations (for example Windows&nbsp;11). In companies, workstations are often joined to an Active Directory domain managed by Windows Server.</dd>
+        </div>
+        <div class="glossaire__entree" id="windows-server">
+          <dt class="glossaire__terme">Windows Server</dt>
+          <dd class="glossaire__definition">Server edition of Windows. In companies, it provides services such as the Active Directory directory service, DNS, DHCP or file sharing; it is administered with a graphical interface or with PowerShell.</dd>
+        </div>
+        <div class="glossaire__entree" id="cisco-ios">
+          <dt class="glossaire__terme">Cisco IOS <span class="glossaire__nom-complet">Internetwork Operating System</span></dt>
+          <dd class="glossaire__definition">Operating system of Cisco routers and switches (not to be confused with Apple's iOS). It is configured from the command line, through several modes: user (prompt <code>&gt;</code>), privileged (prompt <code>#</code>, command <code>enable</code>) and configuration (<code>configure terminal</code>). There are variants for other product ranges, such as IOS XE or NX-OS.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================== Supervision et support ===================== -->
+    <section class="section" id="supervision">
+      <h2 class="titre-section">Monitoring and support</h2>
+      <dl class="glossaire">
+        <div class="glossaire__entree" id="supervision-definition">
+          <dt class="glossaire__terme">Monitoring</dt>
+          <dd class="glossaire__definition">Continuous monitoring of the status of servers, devices and services, with alerts as soon as something goes wrong.</dd>
+        </div>
+        <div class="glossaire__entree" id="snmp">
+          <dt class="glossaire__terme">SNMP <span class="glossaire__nom-complet">Simple Network Management Protocol</span></dt>
+          <dd class="glossaire__definition">Protocol used to query network devices (load, port status, temperature…) and receive their alerts.</dd>
+        </div>
+        <div class="glossaire__entree" id="zabbix">
+          <dt class="glossaire__terme">Zabbix</dt>
+          <dd class="glossaire__definition">Open-source monitoring software: it collects metrics (through agents or SNMP), draws graphs and triggers alerts.</dd>
+        </div>
+        <div class="glossaire__entree" id="graylog">
+          <dt class="glossaire__terme">Graylog</dt>
+          <dd class="glossaire__definition">Log centralisation platform: it collects and indexes events from many machines so that they can be searched and analysed.</dd>
+        </div>
+        <div class="glossaire__entree" id="glpi">
+          <dt class="glossaire__terme">GLPI <span class="glossaire__nom-complet">Gestionnaire libre de parc informatique (Free IT asset manager)</span></dt>
+          <dd class="glossaire__definition">Open-source software for inventorying hardware and software, with a tool for managing requests and incidents in the form of tickets.</dd>
+        </div>
+        <div class="glossaire__entree" id="fog">
+          <dt class="glossaire__terme">FOG <span class="glossaire__nom-complet">FOG Project</span></dt>
+          <dd class="glossaire__definition">Open-source solution for cloning and deploying workstations over the network: an image of a reference workstation is created, then installed on other machines.</dd>
+        </div>
+        <div class="glossaire__entree" id="ticketing">
+          <dt class="glossaire__terme">Ticketing</dt>
+          <dd class="glossaire__definition">Tracking of requests and incidents in the form of tickets: each request is recorded, assigned, handled and then closed.</dd>
+        </div>
+        <div class="glossaire__entree" id="prise-en-main-a-distance">
+          <dt class="glossaire__terme">Remote control</dt>
+          <dd class="glossaire__definition">Controlling a computer remotely to help a user or troubleshoot without having to travel.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===================== Organismes ===================== -->
+    <section class="section" id="organismes">
+      <h2 class="titre-section">Organisations</h2>
+      <dl class="glossaire">
+        <div class="glossaire__entree" id="anssi">
+          <dt class="glossaire__terme">ANSSI <span class="glossaire__nom-complet">Agence nationale de la sécurité des systèmes d'information (National Agency for the Security of Information Systems)</span></dt>
+          <dd class="glossaire__definition">French authority responsible for cybersecurity. It offers SecNumacadémie, a free MOOC raising awareness of digital security.</dd>
+        </div>
+        <div class="glossaire__entree" id="cnil">
+          <dt class="glossaire__terme">CNIL <span class="glossaire__nom-complet">Commission nationale de l'informatique et des libertés (National Commission on Information Technology and Civil Liberties)</span></dt>
+          <dd class="glossaire__definition">French authority responsible for the protection of personal data. It offers the Atelier RGPD, a free MOOC.</dd>
+        </div>
+        <div class="glossaire__entree" id="rgpd">
+          <dt class="glossaire__terme">GDPR <span class="glossaire__nom-complet">General Data Protection Regulation (RGPD in French)</span></dt>
+          <dd class="glossaire__definition">European regulation that has applied since May 2018 and governs the collection and use of personal data.</dd>
+        </div>
+        <div class="glossaire__entree" id="root-me">
+          <dt class="glossaire__terme">Root Me</dt>
+          <dd class="glossaire__definition">French platform for learning ethical hacking, with hundreds of challenges and CTFs.</dd>
+        </div>
+        <div class="glossaire__entree" id="cisco">
+          <dt class="glossaire__terme">Cisco</dt>
+          <dd class="glossaire__definition">American manufacturer of networking equipment. Its Cisco Networking Academy offers online courses, including an introduction to cybersecurity.</dd>
+        </div>
+        <div class="glossaire__entree" id="stormshield">
+          <dt class="glossaire__terme">Stormshield</dt>
+          <dd class="glossaire__definition">French cybersecurity company, a subsidiary of the Airbus group. Its Stormshield Network Security (SNS) range of firewalls, qualified by the ANSSI, filters network traffic, manages VPN connections and blocks intrusions.</dd>
+        </div>
+        <div class="glossaire__entree" id="vmware">
+          <dt class="glossaire__terme">VMware</dt>
+          <dd class="glossaire__definition">American virtualisation software vendor, owned by Broadcom since 2023. Its products include vSphere, which combines the ESXi hypervisor and vCenter (centralised management of several servers), as well as VMware Workstation, which runs virtual machines on a workstation.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- ===================== Pied de page ===================== -->
+  <footer class="pied-de-page">
+    <div class="pied-de-page__interieur">
+      <div class="pied-de-page__grille">
+        <div class="pied-de-page__colonne">
+          <a class="pied-de-page__logo" href="index.html">
+            <img src="../assets/logo.svg" alt="" width="40" height="40">
+            <span>Janis Creach</span>
+          </a>
+          <p class="pied-de-page__texte">Systems, network &amp; cybersecurity administration.</p>
+        </div>
+
+        <div class="pied-de-page__colonne">
+          <p class="etiquette-mono">Information</p>
+          <a class="pied-de-page__lien" href="mentions-legales.html">Legal notice <span class="fleche" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="pied-de-page__colonne">
+          <p class="etiquette-mono">Find me</p>
+          <ul class="liens-sociaux">
+            <li>
+              <a class="lien-social" href="https://github.com/Janis-Creach" target="_blank" rel="noopener noreferrer">
+                <span class="lien-social__icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3c-6.63 0-12 5.37-12 12 0 5.3 3.44 9.8 8.2 11.38.6.12.82-.26.82-.57v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .31.21.69.83.57A12 12 0 0 0 24 12.3c0-6.63-5.37-12-12-12"/></svg>
+                </span>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <!-- À FAIRE : remplacer par l'adresse du profil LinkedIn -->
+              <a class="lien-social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                <span class="lien-social__icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                </span>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a class="lien-social" href="mailto:janis.creach@gmail.com">
+                <span class="lien-social__icone" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16"/><path d="m2 5 10 8 10-8"/></svg>
+                </span>
+                Email
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pied-de-page__bas">
+        <p>© 2026 Janis Creach</p>
+        <p>Hosted on GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

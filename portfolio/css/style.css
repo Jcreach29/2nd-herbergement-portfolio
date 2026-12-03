@@ -1,0 +1,17 @@
+/* ==========================================================================
+   POINT D'ENTRÉE DES STYLES
+   Ce fichier importe chaque partie dans l'ordre.
+   Pour changer les couleurs, polices ou tailles : voir css/variables.css.
+
+   ?v=… : numéro de version qui oblige les navigateurs à recharger les
+   fichiers après une modification (sinon ils gardent l'ancien CSS en cache
+   environ 10 minutes). Le changer ici ET dans les 8 pages HTML.
+   ========================================================================== */
+
+@import url("variables.css?v=20261019");   /* couleurs, polices, tailles */
+@import url("base.css?v=20261019");        /* remise à zéro, typographie, mise en page */
+@import url("header.css?v=20261019");      /* barre de navigation */
+@import url("footer.css?v=20261019");      /* pied de page */
+@import url("components.css?v=20261019");  /* boutons, cartes, étiquettes, terminal… */
+@import url("accueil.css?v=20261019");     /* page d'accueil */
+@import url("pages.css?v=20261019");       /* CV, certifications, documentation, parcours */
